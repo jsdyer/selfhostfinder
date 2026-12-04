@@ -42,4 +42,4 @@ Shortlist IDs are stored under `coolcode:selfhostfinder:shortlist` and survive r
 
 ## Ready-to-use example
 
-[Self-Hosted RSS Readers](https://coolcode.ca/selfhostfinder/rss-readers.html) opens this scenario in the same tool. Browse the Feed Readers category from the published self-hosted software catalogue. Narrow the list by platform and licence, then compare the projects in your shortlist.
+[Compare self-hosted RSS readers](https://coolcode.ca/selfhostfinder/rss-readers.html) opens the Feed Readers category. Try FreshRSS or Miniflux, filter feed readers by platform and licence, and save a shortlist as a CSV. Follow each project link for installation details.
