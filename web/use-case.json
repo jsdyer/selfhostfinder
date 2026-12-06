@@ -1,5 +1,10 @@
 {
   "slug": "rss-readers",
   "title": "Compare self-hosted RSS readers",
-  "description": "Try FreshRSS or Miniflux, filter feed readers by platform and licence, and save a shortlist as a CSV. Follow each project link for installation details."
+  "description": "Compare FreshRSS, Miniflux and other self-hosted feed readers by platform and licence. Open project sites, filter the directory or export a shortlist.",
+  "examples": [
+    "freshrss",
+    "miniflux",
+    "commafeed"
+  ]
 }

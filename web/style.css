@@ -3,3 +3,11 @@
 .task-links a { color: inherit; text-decoration: underline; text-underline-offset: .18em; font: inherit; }
 .task-links a:first-child { font-weight: bold; }
 h1 { overflow-wrap: anywhere; }
+
+.reader-guide { padding:1rem 0 1.5rem }
+.reader-guide h2 { margin:0 }
+.reader-guide>div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem }
+.reader-guide article { padding:1rem; border-top:4px solid #34745d; background:white; border-radius:.6rem; overflow-wrap:anywhere }
+.reader-guide h3 { margin:0; font-size:1.3rem }
+.reader-guide button[hidden] { display:none }
+body[data-use-case="rss-readers"] .hero { padding-block:1rem }

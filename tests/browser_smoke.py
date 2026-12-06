@@ -55,6 +55,13 @@ def main():
                 case_page.wait_for_function("() => {const q=s=>document.querySelector(s);return q('#category').value==='Feed Readers' && q('#status').textContent.length>0;}")
                 assert case_page.locator('link[rel="canonical"]').get_attribute('href') == 'https://coolcode.ca/selfhostfinder/rss-readers.html'
                 assert case_page.locator('h1').inner_text() in case_page.title()
+                case_page.locator('#platform').select_option(label="PHP")
+                case_page.get_by_role('button', name='Find Miniflux').click()
+                assert case_page.locator('#category').input_value() == 'Feed Readers'
+                assert case_page.locator('#platform').input_value() == ''
+                assert case_page.locator('#grid h3').all_inner_texts() == ['Miniflux']
+                case_page.get_by_role('button', name='Save Miniflux').click()
+                assert 'Miniflux' in case_page.locator('#compare').inner_text()
                 assert case_page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 browser.close()
             print("Browser checks passed: project subpath, search, saved shortlist persistence, CSV, safe text and mobile layout")

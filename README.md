@@ -43,3 +43,5 @@ Shortlist IDs are stored under `coolcode:selfhostfinder:shortlist` and survive r
 ## Ready-to-use example
 
 [Compare self-hosted RSS readers](https://coolcode.ca/selfhostfinder/rss-readers.html) opens the Feed Readers category. Try FreshRSS or Miniflux, filter feed readers by platform and licence, and save a shortlist as a CSV. Follow each project link for installation details.
+
+The RSS page renders example reader cards from the saved catalogue so visitors can reach the projects before scripts load. Change the ordered project IDs in `web/use-case.json` and rebuild to change these examples. Missing, archived or recategorized examples drop out. Choosing Find on a card resets the directory filters and searches the Feed Readers category. Saved shortlists stay intact.

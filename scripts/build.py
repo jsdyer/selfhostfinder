@@ -14,6 +14,31 @@ ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
+def reader_examples(catalogue, examples):
+    readers = {p["id"]: p for p in catalogue["projects"]
+               if "Feed Readers" in p["categories"] and not p["archived"]}
+    cards = []
+    for key in examples:
+        project = readers.get(key)
+        if not project:
+            continue
+        url = urlsplit(project["website"])
+        if url.scheme not in ("https", "http") or not url.hostname:
+            continue
+        name = escape(project["name"])
+        platform = escape(" · ".join(project["platforms"]) or "Unlisted")
+        licence = escape(" · ".join(project["licences"]) or "Unlisted")
+        cards.append(f'<article><h3><a href="{escape(url.geturl())}">{name}</a></h3>'
+                     f'<p>{platform}</p><p>Licence · {licence}</p>'
+                     f'<button type="button" hidden data-reader="{name}">Find {name}</button></article>')
+    if not cards:
+        return ""
+    return ('<section class="reader-guide"><h2>Which reader fits your server?</h2>'
+            '<p>Open a project by name, or find its entry to add it to your shortlist. '
+            f'Platform and licence labels come from the community catalogue checked {escape(catalogue["checked_at"][:10])}.</p>'
+            '<div>' + "".join(cards) + "</div></section>")
+
+
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
@@ -85,6 +110,10 @@ def build(root=ROOT):
         case_page = case_page.replace("<body ", '<body data-use-case="' + escape(case["slug"], quote=True) + '" ', 1)
         case_links = '<p class="case-description">' + escape(case["description"]) + '</p><p class="task-links"><a href="#query">Find an application</a><a href="./">Open ' + escape(tool["title"]) + '</a></p>'
         case_page = re.sub(r'<p class="task-links" data-task-links>.*?</p>', lambda _: case_links, case_page, count=1)
+        examples = reader_examples(json.loads((stage / "data/catalogue.json").read_text()), case["examples"])
+        case_page = case_page.replace('<nav class="presets"', examples + '<nav class="presets"', 1)
+        case_page = case_page.replace('<p class="intro">Browse by purpose or search for an application.</p><p>'
+                                      + escape(tool["description"]) + '</p>', '')
         (stage / filename).write_text(add_search_metadata(case_page, case_tool), encoding="utf-8")
         page = add_search_metadata(page, tool)
         index.write_text(page, encoding="utf-8")
